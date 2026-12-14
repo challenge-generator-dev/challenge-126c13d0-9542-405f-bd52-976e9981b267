@@ -1,0 +1,29 @@
+# Valores de ejemplo para la configuración raíz de Terraform.
+# Copia este archivo a terraform.tfvars para un despliegue local o usa
+# environments/dev/terraform.tfvars como punto de partida por entorno.
+# No versiones terraform.tfvars si contiene datos sensibles del entorno.
+
+project_name = "orders-app"
+environment  = "dev"
+aws_region   = "us-east-1"
+
+# Nombre físico de la tabla. Debe ser único en la cuenta y región de AWS.
+orders_table_name = "orders"
+
+# En desarrollo se permite destruir la tabla para iterar rápido.
+# En staging y producción se recomienda true para evitar borrados accidentales.
+enable_deletion_protection = false
+
+# Habilita point-in-time recovery para restaurar la tabla ante escrituras erróneas.
+enable_point_in_time_recovery = true
+
+# null mantiene el cifrado administrado por AWS. Para una clave administrada
+# por el cliente, reemplaza null por el ARN completo de una clave KMS existente.
+kms_key_arn = null
+# kms_key_arn = "arn:aws:kms:us-east-1:123456789012:key/00000000-0000-0000-0000-000000000000"
+
+# Etiquetas adicionales. El módulo agrega Project, Environment, ManagedBy y Component.
+tags = {
+  Owner      = "platform-team"
+  CostCenter = "training"
+}
